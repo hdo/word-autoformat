@@ -9,7 +9,7 @@
     "sideload": "sh scripts/sideload-mac.sh",
     "build": "node scripts/build.js",
     "validate": "office-addin-manifest validate manifest.xml",
-    "test": "node --test test/"
+    "test": "node --test \"test/**/*.test.js\""
   },
   "devDependencies": {
     "office-addin-dev-certs": "^1.13.0",

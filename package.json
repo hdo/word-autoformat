@@ -1,0 +1,17 @@
+{
+  "name": "autoformat",
+  "version": "1.0.0",
+  "description": "Word-Add-In zum Prüfen und Korrigieren der Absatzformatierung (Schriftart, Größe, Zeilenabstand, Ausrichtung)",
+  "private": true,
+  "scripts": {
+    "certs": "office-addin-dev-certs uninstall; office-addin-dev-certs install --days 365",
+    "start": "node server.js",
+    "sideload": "sh scripts/sideload-mac.sh",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "office-addin-dev-certs": "^1.13.0",
+    "office-addin-manifest": "^1.13.0"
+  }
+}

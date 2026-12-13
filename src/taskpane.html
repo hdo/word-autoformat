@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Absatzformat prüfen</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header>
+    <h1>Absatzformat prüfen</h1>
+    <p class="rule" id="rule"></p>
+  </header>
+
+  <section class="actions">
+    <button id="check" class="primary" disabled>Dokument prüfen</button>
+    <button id="fixAll" disabled>Alle korrigieren</button>
+  </section>
+
+  <p id="status" class="status" role="status"></p>
+  <ul id="results" class="results"></ul>
+
+  <details id="settingsBox">
+    <summary>Einstellungen</summary>
+    <form id="settings">
+      <label>Schriftart
+        <input id="fontName" list="fonts" required />
+        <datalist id="fonts">
+          <option value="Arial"></option>
+          <option value="Calibri"></option>
+          <option value="Times New Roman"></option>
+          <option value="Verdana"></option>
+          <option value="Segoe UI"></option>
+        </datalist>
+      </label>
+      <label>Schriftgröße (pt)
+        <input id="fontSize" type="number" min="6" max="72" step="0.5" required />
+      </label>
+      <label>Ausrichtung Fließtext
+        <select id="alignment">
+          <option value="Justified">Blocksatz</option>
+          <option value="Left">Linksbündig</option>
+          <option value="Centered">Zentriert</option>
+          <option value="Right">Rechtsbündig</option>
+        </select>
+      </label>
+      <label>Zeilenabstand (Vielfaches, z.&nbsp;B. 1,15)
+        <input id="lineSpacing" type="number" min="0.5" max="5" step="0.05" required />
+      </label>
+      <label class="check">
+        <input id="checkListAlignment" type="checkbox" />
+        Ausrichtung auch bei Aufzählungen prüfen
+      </label>
+      <div class="row">
+        <button type="submit" class="primary">Speichern</button>
+        <button type="button" id="resetSettings">Standard wiederherstellen</button>
+      </div>
+    </form>
+  </details>
+
+  <footer>
+    Geprüft wird Fließtext und Aufzählungen. Überschriften, Verzeichnisse, Tabellen,
+    Kopf-/Fußzeilen, leere Absätze und kurze Zeilen ohne Satzende (z.&nbsp;B. Anschrift, Grußformel)
+    werden übersprungen. Abweichungen werden je Kapitel zusammengefasst.
+    Fett, kursiv und unterstrichen bleiben beim Korrigieren erhalten.
+  </footer>
+
+  <script src="checker.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>

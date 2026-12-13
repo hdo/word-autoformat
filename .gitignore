@@ -1,0 +1,16 @@
+# Echte Berichte mit personenbezogenen Daten – niemals committen
+example/
+*.docx
+*.doc
+*.dotx
+
+# Abhängigkeiten
+node_modules/
+
+# Zertifikate und Schlüssel (liegen ohnehin in ~/.office-addin-dev-certs)
+*.key
+*.crt
+*.pem
+
+# System
+.DS_Store

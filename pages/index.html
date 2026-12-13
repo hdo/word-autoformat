@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Absatzformat prüfen</title>
+  <link rel="icon" href="assets/icon-32.png" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f1f1f;
+      --muted: #616161;
+      --border: #e0e0e0;
+      --card: #fafafa;
+      --accent: #2b579a;
+      --accent-fg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1f1f1f;
+        --fg: #f0f0f0;
+        --muted: #b0b0b0;
+        --border: #3a3a3a;
+        --card: #2a2a2a;
+        --accent: #6f9be0;
+        --accent-fg: #101010;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font: 15px/1.5 -apple-system, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main { max-width: 640px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 12px; }
+    header img { width: 48px; height: 48px; }
+    h1 { font-size: 24px; margin: 0; }
+    h2 { font-size: 17px; margin: 28px 0 8px; }
+    p.lead { color: var(--muted); margin: 12px 0 20px; }
+    a.button {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    ol { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font: 13px ui-monospace, Menlo, monospace;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 4px;
+      word-break: break-all;
+    }
+    footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="assets/icon-64.png" alt="" />
+      <h1>Absatzformat prüfen</h1>
+    </header>
+    <p class="lead">
+      Word-Add-In, das Schriftart, Schriftgröße, Zeilenabstand und Ausrichtung im Fließtext prüft,
+      Abweichungen je Kapitel auflistet und sie korrigiert.
+    </p>
+
+    <a class="button" href="manifest.xml" download="autoformat-manifest.xml">Manifest herunterladen</a>
+
+    <h2>Word für Mac</h2>
+    <ol>
+      <li>Manifest herunterladen.</li>
+      <li>Im Finder <strong>Gehe zu › Gehe zum Ordner …</strong> (⇧⌘G) und diesen Ordner öffnen – falls es <code>wef</code> nicht gibt, anlegen:<br />
+        <code>~/Library/Containers/com.microsoft.Word/Data/Documents/wef</code></li>
+      <li>Die Datei <code>autoformat-manifest.xml</code> dort hineinlegen.</li>
+      <li>Word komplett beenden (⌘Q) und neu starten → <strong>Start › Absatzformat prüfen</strong>.</li>
+    </ol>
+
+    <h2>Word im Web</h2>
+    <ol>
+      <li>Manifest herunterladen.</li>
+      <li>Dokument öffnen → <strong>Einfügen › Add-Ins › Meine Add-Ins › Mein Add-In hochladen</strong>.</li>
+      <li>Die heruntergeladene Datei auswählen.</li>
+    </ol>
+
+    <h2>Word für Windows</h2>
+    <ol>
+      <li>Manifest in einen freigegebenen Ordner legen (z. B. <code>\\RECHNER\Addins</code>).</li>
+      <li>Word → <strong>Datei › Optionen › Trust Center › Einstellungen für das Trust Center › Kataloge vertrauenswürdiger Add-Ins</strong>:
+        Ordnerpfad eintragen, <em>Im Menü anzeigen</em> aktivieren.</li>
+      <li>Word neu starten → <strong>Einfügen › Add-Ins › Freigegebener Ordner</strong>.</li>
+    </ol>
+
+    <footer>
+      Dokumentinhalte verlassen den Rechner nicht – von dieser Seite werden nur die Programmdateien der Seitenleiste geladen.
+    </footer>
+  </main>
+</body>
+</html>

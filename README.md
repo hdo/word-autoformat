@@ -67,16 +67,32 @@ Beenden: im Terminal `Ctrl+C`.
 ## Word im Web
 
 Dokument in Word im Web öffnen → **Einfügen › Add-Ins › Meine Add-Ins › Mein Add-In hochladen** → `manifest.xml` wählen.
-Mit `localhost` im Manifest funktioniert das nur im Browser auf diesem Mac und nur bei laufendem Server.
+Mit dem Entwicklungs-Manifest (`localhost`) funktioniert das nur im Browser auf diesem Mac und nur bei laufendem Server;
+mit dem Manifest von GitHub Pages überall.
 
-## Andere Rechner (privat)
+## Hosting über GitHub Pages
 
-Damit kein lokaler Server nötig ist, müssen `src/` und `assets/` auf einem HTTPS-Webserver liegen
-(z. B. GitHub Pages, Netlify, Cloudflare Pages) und `https://localhost:3000` im `manifest.xml` durch diese Adresse ersetzt werden.
-Auf jedem Mac wird dann nur noch das Manifest nach
-`~/Library/Containers/com.microsoft.Word/Data/Documents/wef/` kopiert und Word neu gestartet.
+Für die Nutzung ohne lokalen Server und ohne eigene Zertifikate wird das Add-In auf GitHub Pages veröffentlicht.
+GitHub stellt dafür automatisch ein gültiges HTTPS-Zertifikat bereit.
 
-Dokumentinhalte verlassen dabei nicht den Rechner – vom Server werden nur die Programmdateien der Seitenleiste geladen.
+Einmalig:
+1. Repository auf GitHub anlegen (öffentlich – Pages ist für private Repositories kostenpflichtig) und den Code pushen.
+2. Auf GitHub: **Settings › Pages › Source: „GitHub Actions“**.
+
+Danach testet und veröffentlicht die Action `.github/workflows/pages.yml` das Add-In bei jedem Push auf `main`.
+Die Adresse (`https://<name>.github.io/<repo>/`) ermittelt sie selbst und schreibt sie ins veröffentlichte Manifest.
+
+Installation auf einem Rechner: `https://<name>.github.io/<repo>/` öffnen, **Manifest herunterladen** und der Anleitung
+auf der Seite folgen (Mac: Datei in den Ordner `~/Library/Containers/com.microsoft.Word/Data/Documents/wef/` legen, Word neu starten).
+Ein lokal per `npm run sideload` registriertes Entwicklungs-Manifest kann parallel bestehen bleiben – beide Einträge erscheinen dann in Word.
+
+Lokal ausprobieren, was veröffentlicht würde:
+
+```bash
+npm run build -- https://<name>.github.io/<repo>/   # erzeugt dist/
+```
+
+Dokumentinhalte verlassen dabei nicht den Rechner – von GitHub werden nur die Programmdateien der Seitenleiste geladen.
 
 ## Datenschutz
 
@@ -90,6 +106,9 @@ Testdaten in `test/` sind frei erfunden.
 - `src/checker.js` – Prüfregeln und Kapitelzuordnung (ohne Word-Abhängigkeit, getestet)
 - `src/taskpane.*` – Seitenleiste
 - `assets/` – Icons
-- `server.js` – lokaler HTTPS-Server
-- `scripts/sideload-mac.sh` – registriert das Manifest in Word für Mac
+- `server.js` – lokaler HTTPS-Server für die Entwicklung
+- `scripts/sideload-mac.sh` – registriert das Entwicklungs-Manifest in Word für Mac
+- `scripts/build.js` – erzeugt `dist/` für das Hosting (`npm run build`)
+- `pages/index.html` – Installationsseite auf GitHub Pages
+- `.github/workflows/pages.yml` – Tests und Veröffentlichung auf GitHub Pages
 - `test/` – Tests der Prüfregeln: `npm test`

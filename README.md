@@ -84,7 +84,8 @@ Die Adresse (`https://<name>.github.io/<repo>/`) ermittelt sie selbst und schrei
 
 Installation auf einem Rechner: `https://<name>.github.io/<repo>/` öffnen, **Manifest herunterladen** und der Anleitung
 auf der Seite folgen (Mac: Datei in den Ordner `~/Library/Containers/com.microsoft.Word/Data/Documents/wef/` legen, Word neu starten).
-Ein lokal per `npm run sideload` registriertes Entwicklungs-Manifest kann parallel bestehen bleiben – beide Einträge erscheinen dann in Word.
+Beide Manifeste haben dieselbe Add-In-ID, daher ist immer nur eines aktiv: Die heruntergeladene Datei `autoformat-manifest.xml`
+ersetzt das Entwicklungs-Manifest, `npm run sideload` stellt wieder auf `localhost` um.
 
 Lokal ausprobieren, was veröffentlicht würde:
 
